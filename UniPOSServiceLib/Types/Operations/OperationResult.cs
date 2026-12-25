@@ -6,6 +6,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text.RegularExpressions;
 using CoreLib.CORE.Helpers.StringHelpers;
+using UniPOSServiceLib.Helpers;
 using UniPOSServiceLib.Types.Common;
 using UniPOSServiceLib.Types.Enums;
 
@@ -73,10 +74,12 @@ namespace UniPOSServiceLib.Types.Operations
                 return null;
             }
 
-            var result = Regex.Split(ReceiptData, @"0[xX][0-9a-fA-F]{2}\^\^").Where(s => s != string.Empty)
-                .Select(s => s.Remove(s.Length - 1)).ToArray();
+            var result = RegexExpressions.ReceiptDataSplitRegexInstance.Split(ReceiptData)
+                .Where(s => s != string.Empty)
+                .Select(s => s.Remove(s.Length - 1))
+                .ToArray();
 
-            return result.Any() ? result : null;
+            return result.Length > 0 ? result : null;
         }
     }
 }

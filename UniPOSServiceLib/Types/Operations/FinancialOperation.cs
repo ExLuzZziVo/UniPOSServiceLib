@@ -26,16 +26,16 @@ namespace UniPOSServiceLib.Types.Operations
             if (!amount.IsInRange(0.01m, 9999999999.99m))
             {
                 throw new ArgumentOutOfRangeException(nameof(amount),
-                    string.Format(ValidationStrings.ResourceManager.GetString("DigitRangeValuesError"),
+                    string.Format(ValidationStrings.DigitRangeValuesError,
                         GetType().GetProperty(nameof(Amount)).GetPropertyDisplayName(), 0.01, 9999999999.99));
             }
 
             if (currencyCode.IsNullOrEmptyOrWhiteSpace() || currencyCode.Length > 3 ||
-                !Regex.IsMatch(currencyCode, RegexExtensions.PositiveNumberPattern))
+                !RegexExtensions.PositiveNumberRegexInstance.IsMatch(currencyCode))
             {
                 throw new ArgumentException(
                     string.Format(
-                        ValidationStrings.ResourceManager.GetString("StringFormatError"),
+                        ValidationStrings.StringFormatError,
                         GetType().GetProperty(nameof(CurrencyCode)).GetPropertyDisplayName()),
                     nameof(currencyCode));
             }

@@ -51,6 +51,6 @@ namespace UniPOSServiceLib.Types.Operations.Refund
         [RegularExpression(RegexExtensions.PositiveNumberPattern, ErrorMessageResourceType = typeof(ValidationStrings),
             ErrorMessageResourceName = "StringFormatError")]
         [Id(14)]
-        public string LinkNum { get; }
+        public string LinkNum { get; set; }
     }
 }

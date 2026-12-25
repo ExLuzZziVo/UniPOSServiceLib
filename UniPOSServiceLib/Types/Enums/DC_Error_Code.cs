@@ -101,6 +101,11 @@ namespace UniPOSServiceLib.Types.Enums
         [Display(Name = "Устройство занято")] DEVICE_BUSY = 16,
 
         /// <summary>
+        /// Сессия обмена с терминалом завершена
+        ///</summary>
+        [Display(Name = "Сессия обмена с терминалом завершена")] SESSION_CLOSED = 17,
+
+        /// <summary>
         /// Неизвестная ошибка
         ///</summary>
         [Display(Name = "Неизвестная ошибка")] UNKNOWN = 255

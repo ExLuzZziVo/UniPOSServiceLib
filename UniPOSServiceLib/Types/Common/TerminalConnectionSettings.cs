@@ -2,6 +2,7 @@
 
 using System.ComponentModel.DataAnnotations;
 using CoreLib.CORE.Helpers.StringHelpers;
+using CoreLib.CORE.Helpers.ValidationHelpers.Attributes;
 using CoreLib.CORE.Resources;
 
 #endregion
@@ -29,22 +30,21 @@ namespace UniPOSServiceLib.Types.Common
         /// <summary>
         /// Идентификатор внешнего устройства
         ///</summary>
-        /// <list type="bullet">
-        /// <item>Обязательное поле</item>
-        /// </list>
         [Display(Name = "Идентификатор внешнего устройства")]
-        [Required(ErrorMessageResourceType = typeof(ValidationStrings), ErrorMessageResourceName = "RequiredError")]
         public string TerminalId { get; set; }
 
         /// <summary>
         /// Номер COM-порта
         ///</summary>
         /// <list type="bullet">
+        /// <item>Обязательное поле, если <see cref="Baudrate"/> не равен null</item>
         /// <item>Должно лежать в диапазоне: 1-99</item>
         /// </list>
         [Display(Name = "Номер COM-порта")]
         [Range(1, 99, ErrorMessageResourceType = typeof(ValidationStrings),
             ErrorMessageResourceName = "DigitRangeValuesError")]
+        [RequiredIf(nameof(Baudrate), null, ComparisonType.NotEqual,
+            ErrorMessageResourceType = typeof(ValidationStrings), ErrorMessageResourceName = "RequiredError")]
         public int? Ncom { get; set; }
 
         /// <summary>

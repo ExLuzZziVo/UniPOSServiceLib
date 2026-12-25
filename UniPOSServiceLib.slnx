@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../CoreLib/CoreLib.CORE/CoreLib.CORE.csproj" />
+  <Project Path="UniPOSServiceLib/UniPOSServiceLib.csproj" />
+</Solution>

@@ -1,17 +1,17 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>netstandard2.0;netstandard2.1;</TargetFrameworks>
+		<TargetFrameworks>netstandard2.0;net10.0;</TargetFrameworks>
 		<AssemblyName>UniPOSServiceLib</AssemblyName>
 		<RootNamespace>UniPOSServiceLib</RootNamespace>
 		<PackageId>UniPOSServiceLib</PackageId>
-		<VersionPrefix>1.0.2</VersionPrefix>
+		<VersionPrefix>1.0.3</VersionPrefix>
 		<Authors>Khatin S.A.</Authors>
 		<Description>Библиотека для работы с терминалами оплаты UniPOS через службу DualConnector2</Description>
 		<PackageProjectUrl>https://github.com/ExLuzZziVo/UniPOSServiceLib</PackageProjectUrl>
 		<RepositoryUrl>https://github.com/ExLuzZziVo/UniPOSServiceLib</RepositoryUrl>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
-		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<GeneratePackageOnBuild Condition="'$(Configuration)' == 'Release'">true</GeneratePackageOnBuild>
 		<PackageTags>acquiring;unipos;pos-terminal;pos;dualconnector;эквайринг;терминалы</PackageTags>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 	</PropertyGroup>
@@ -22,7 +22,7 @@
 
 	<ItemGroup>
 		<PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0"/>
-		<PackageReference Include="System.Text.Encoding.CodePages" Version="8.0.0"/>
+		<PackageReference Include="System.Text.Encoding.CodePages" Version="10.0.16" />
 	</ItemGroup>
 
 	<ItemGroup>

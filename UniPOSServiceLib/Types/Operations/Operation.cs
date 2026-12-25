@@ -63,8 +63,9 @@ namespace UniPOSServiceLib.Types.Operations
         /// Асинхронное выполнение текущего запроса
         /// </summary>
         /// <param name="connectionSettings">Параметры службы DC2</param>
+        /// <param name="sessionId">Уникальный идентификатор сессии</param>
         /// <returns>Задача, представляющая асинхронную операцию выполнения текущего запроса к службе DC2</returns>
-        public async Task<T> ExecuteAsync(TerminalConnectionSettings connectionSettings)
+        public async Task<T> ExecuteAsync(TerminalConnectionSettings connectionSettings, string sessionId = null)
         {
             using (var httpClient = new HttpClient())
             {
@@ -77,11 +78,12 @@ namespace UniPOSServiceLib.Types.Operations
         /// </summary>
         /// <param name="httpClient">HttpClient</param>
         /// <param name="connectionSettings">Параметры службы DC2</param>
+        /// <param name="sessionId">Уникальный идентификатор сессии</param>
         /// <returns>Задача, представляющая асинхронную операцию выполнения текущего запроса к службе DC2</returns>
         public virtual async Task<T> ExecuteAsync(HttpClient httpClient,
-            TerminalConnectionSettings connectionSettings)
+            TerminalConnectionSettings connectionSettings, string sessionId = null)
         {
-            var xml = GenerateXML(connectionSettings);
+            var xml = GenerateXML(connectionSettings, sessionId);
 
             string responseResult;
 
@@ -107,8 +109,9 @@ namespace UniPOSServiceLib.Types.Operations
         /// Генерирует XML-строку с параметрами текущего запроса для передачи в службу DC2
         /// </summary>
         /// <param name="connectionSettings">Параметры службы DC2</param>
+        /// <param name="sessionId">Уникальный идентификатор сессии</param>
         /// <returns>XML-строка с параметрами текущего запроса для передачи в службу DC2</returns>
-        private string GenerateXML(TerminalConnectionSettings connectionSettings)
+        private string GenerateXML(TerminalConnectionSettings connectionSettings, string sessionId)
         {
             if (connectionSettings == null)
             {
@@ -150,6 +153,11 @@ namespace UniPOSServiceLib.Types.Operations
                 {
                     xml += $"\n\t<{p.Name.ToLower()}>{pV}</{p.Name.ToLower()}>";
                 }
+            }
+
+            if (!sessionId.IsNullOrEmptyOrWhiteSpace())
+            {
+                xml += $"\n\t<sessionID>{sessionId}</sessionID>";
             }
 
             foreach (var p in GetType().GetProperties())
